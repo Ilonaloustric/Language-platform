@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #fefdfb;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(139, 69, 69, 0.15);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid #e8d5c4;
+        }
+
+        .header h1 {
+            color: #8b4545;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 25px;
+            background: #f5e6d3;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+            border: 2px solid #d4b5a0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #a0616a, #8b4545);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .card {
+            background: #fefdfb;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(139, 69, 69, 0.15);
+            margin-bottom: 20px;
+            border: 2px solid #e8d5c4;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #a0616a, #8b4545);
+            color: #fefdfb;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(139, 69, 69, 0.3);
+            font-family: 'Georgia', serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 69, 0.4);
+            background: linear-gradient(135deg, #8b4545, #723838);
+        }
+
+        .btn-secondary {
+            background: #c9b5a0;
+            box-shadow: 0 4px 15px rgba(201, 181, 160, 0.3);
+            color: #5a4a3a;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #7d8f6b, #6b7c59);
+            box-shadow: 0 4px 15px rgba(125, 143, 107, 0.3);
+            color: #fefdfb;
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .language-option {
+            background: linear-gradient(135deg, #fefdfb, #f5ede5);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid #e8d5c4;
+        }
+
+        .language-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139, 69, 69, 0.2);
+            border-color: #a0616a;
+        }
+
+        .language-option.selected {
+            border-color: #8b4545;
+            background: linear-gradient(135deg, #f5e6d3, #ead5c4);
+        }
+
+        .flag {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .quiz-question {
+            background: #f5ede5;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e8d5c4;
+        }
+
+        .quiz-question h3 {
+            color: #5a4a3a;
+            margin-bottom: 20px;
+        }
+
+        .answer-option {
+            background: #fefdfb;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid #d4b5a0;
+            transition: all 0.3s;
+        }
+
+        .answer-option:hover {
+            border-color: #a0616a;
+            background: #fdf8f3;
+        }
+
+        .answer-option.selected {
+            border-color: #8b4545;
+            background: #f5e6d3;
+        }
+
+        .answer-option.correct {
+            border-color: #7d8f6b;
+            background: #e8f0e0;
+        }
+
+        .answer-option.incorrect {
+            border-color: #c17b7b;
+            background: #fce8e8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fefdfb, #f5ede5);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #e8d5c4;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            color: #8b4545;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #7a6a5a;
+            margin-top: 5px;
+        }
+
+        .lesson-card {
+            background: #f5ede5;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 5px solid #a0616a;
+            border: 2px solid #e8d5c4;
+            border-left: 5px solid #a0616a;
+        }
+
+        .lesson-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(139, 69, 69, 0.15);
+        }
+
+        .lesson-card.completed {
+            border-left-color: #7d8f6b;
+            opacity: 0.7;
+        }
+
+        .lesson-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .lesson-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #5a4a3a;
+            margin-bottom: 8px;
+        }
+
+        .lesson-description {
+            color: #7a6a5a;
+            font-size: 0.9em;
+        }
+
+        .exercise-area {
+            background: #f5ede5;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #e8d5c4;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .word-tile {
+            background: #fefdfb;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid #d4b5a0;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .word-tile:hover {
+            border-color: #a0616a;
+            transform: translateY(-2px);
+        }
+
+        .word-tile.selected {
+            background: #a0616a;
+            color: #fefdfb;
+            border-color: #8b4545;
+        }
+
+        .answer-space {
+            min-height: 60px;
+            background: #fefdfb;
+            border: 2px dashed #d4b5a0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #d4b5a0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            margin: 10px 0;
+            background: #fefdfb;
+            font-family: 'Georgia', serif;
+        }
+
+        .input-answer:focus {
+            outline: none;
+            border-color: #a0616a;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            background: #e8f0e0;
+            color: #4a5a3a;
+            border: 2px solid #7d8f6b;
+        }
+
+        .feedback.incorrect {
+            background: #fce8e8;
+            color: #7a4a4a;
+            border: 2px solid #c17b7b;
+        }
+
+        .grammar-box {
+            background: #fdf8f0;
+            border-left: 5px solid #d4a574;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #e8d5c4;
+            border-left: 5px solid #d4a574;
+        }
+
+        .grammar-box h4 {
+            color: #8b6f47;
+            margin-bottom: 10px;
+        }
+
+        .grammar-box p {
+            color: #7a6a5a;
+            line-height: 1.6;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, #fefdfb, #f5ede5);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #e8d5c4;
+        }
+
+        .recommendation-card h4 {
+            color: #5a4a3a;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-card p {
+            color: #7a6a5a;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #a0616a;
+            color: #fefdfb;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: space-between;
+        }
+
+        .speaking-exercise {
+            background: #f5ede5;
+            border: 2px solid #d4a574;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .speaking-exercise button {
+            background: #d4a574;
+            margin-top: 15px;
+        }
+
+        .streak-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            background: linear-gradient(135deg, #c17b7b, #a0616a);
+            color: #fefdfb;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e8d5c4;
+            padding-bottom: 10px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            color: #7a6a5a;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .tab:hover {
+            color: #a0616a;
+        }
+
+        .tab.active {
+            color: #8b4545;
+            border-bottom-color: #8b4545;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #f5d576, #e8c74e);
+            color: #7d6608;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1 id="headerTitle">Language Learning Platform</h1>
+            <div id="headerStats" class="hidden">
+                <span class="level-badge" id="userLevel">Level: Beginner</span>
+                <span class="streak-badge" id="streakBadge">🔥 0 day streak</span>
+            </div>
+            <div id="headerProgress" class="progress-bar-container hidden">
+                <div class="progress-bar" id="overallProgress">0% Complete</div>
+            </div>
+        </div>
+
+        <!-- LANGUAGE SELECTION -->
+        <div id="languageSelection" class="card">
+            <h2 style="margin-bottom: 20px; color: #495057;">Choose Your Language</h2>
+            <div class="language-grid" id="languageGrid"></div>
+            <div style="text-align: center; margin-top: 25px;">
+                <button class="btn" onclick="startPlacementTest()" id="startBtn" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- PLACEMENT TEST -->
+        <div id="placementTest" class="card hidden">
+            <h2 style="margin-bottom: 15px; color: #495057;">Placement Test</h2>
+            <p style="color: #6c757d; margin-bottom: 25px;">Let's determine your current level. Answer these questions to the best of your ability!</p>
+            <div id="placementQuestions"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn">Previous</button>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn">Next</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="card hidden">
+            <h2 style="margin-bottom: 20px; color: #495057;">Your Learning Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="lessonsCompleted">0</div>
+                    <div class="stat-label">Lessons Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="wordsLearned">0</div>
+                    <div class="stat-label">Words Learned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="accuracyRate">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="streakDays">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+            </div>
+
+            <div class="tab-container" style="margin-top: 30px;">
+                <button class="tab active" onclick="showTab('lessons')">Lessons</button>
+                <button class="tab" onclick="showTab('vocabulary')">Vocabulary</button>
+                <button class="tab" onclick="showTab('grammar')">Grammar</button>
+                <button class="tab" onclick="showTab('recommendations')">Media</button>
+            </div>
+
+            <div id="lessonsTab">
+                <h3 style="margin-bottom: 20px; color: #5a4a3a;">Your Learning Path</h3>
+                
+                <!-- Show weak areas if any exist -->
+                <div id="weakAreasAlert" style="display: none; background: #fce8e8; border: 2px solid #c17b7b; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <h4 style="color: #7a4a4a; margin-bottom: 10px;">📚 Areas for Review</h4>
+                    <p style="color: #7a4a4a; margin-bottom: 10px;">Based on your performance, we recommend reviewing:</p>
+                    <div id="weakAreasList"></div>
+                </div>
+                
+                <!-- Show learning speed indicator -->
+                <div id="learningSpeedIndicator" style="background: #f5ede5; border: 2px solid #d4a574; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <h4 style="color: #8b6f47; margin-bottom: 5px;">⚡ Your Learning Pace</h4>
+                    <p id="learningSpeedText" style="color: #7a6a5a;"></p>
+                </div>
+                
+                <div id="lessonsList"></div>
+            </div>
+
+            <div id="vocabularyTab" class="hidden">
+                <h3 style="margin-bottom: 20px; color: #495057;">Vocabulary Practice</h3>
+                <div id="vocabularyList"></div>
+            </div>
+
+            <div id="grammarTab" class="hidden">
+                <h3 style="margin-bottom: 20px; color: #495057;">Grammar Topics</h3>
+                <div id="grammarList"></div>
+            </div>
+
+            <div id="recommendationsTab" class="hidden">
+                <h3 style="margin-bottom: 20px; color: #495057;">Recommended Media</h3>
+                <p style="color: #6c757d; margin-bottom: 20px;">Based on your level, here are some resources to help you practice:</p>
+                <div id="mediaRecommendations"></div>
+            </div>
+        </div>
+
+        <!-- LESSON SCREEN -->
+        <div id="lessonScreen" class="card hidden">
+            <h2 id="lessonTitle" style="margin-bottom: 15px; color: #495057;"></h2>
+            <p id="lessonDescription" style="color: #6c757d; margin-bottom: 25px;"></p>
+            
+            <div id="lessonContent"></div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="exitLesson()">Back to Dashboard</button>
+                <button class="btn btn-success" onclick="completeLesson()" id="completeLessonBtn">Complete Lesson</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===============================================
+        // DATA STRUCTURES
+        // ===============================================
+        
+        const languages = [
+            { code: 'pt', name: 'Portuguese', flag: '🇵🇹' },
+            { code: 'es', name: 'Spanish', flag: '🇪🇸' },
+            { code: 'fr', name: 'French', flag: '🇫🇷' },
+            { code: 'de', name: 'German', flag: '🇩🇪' },
+            { code: 'it', name: 'Italian', flag: '🇮🇹' },
+            { code: 'zh', name: 'Mandarin', flag: '🇨🇳' },
+            { code: 'ja', name: 'Japanese', flag: '🇯🇵' },
+            { code: 'ko', name: 'Korean', flag: '🇰🇷' },
+            { code: 'ar', name: 'Arabic', flag: '🇸🇦' },
+            { code: 'ru', name: 'Russian', flag: '🇷🇺' },
+            { code: 'hi', name: 'Hindi', flag: '🇮🇳' },
+            { code: 'tr', name: 'Turkish', flag: '🇹🇷' },
+            { code: 'nl', name: 'Dutch', flag: '🇳🇱' },
+            { code: 'pl', name: 'Polish', flag: '🇵🇱' },
+            { code: 'sv', name: 'Swedish', flag: '🇸🇪' }
+        ];
+
+        const placementQuestions = {
+            pt: [
+                {
+                    question: "What does 'Olá' mean?",
+                    options: ["Goodbye", "Hello", "Thank you", "Please"],
+                    correct: 1,
+                    level: "beginner"
+                },
+                {
+                    question: "How do you say 'thank you' in Portuguese?",
+                    options: ["Por favor", "Desculpe", "Obrigado", "Adeus"],
+                    correct: 2,
+                    level: "beginner"
+                },
+                {
+                    question: "Complete: Eu ___ português.",
+                    options: ["falo", "falas", "fala", "falam"],
+                    correct: 0,
+                    level: "intermediate"
+                },
+                {
+                    question: "What is the past tense of 'comer' (I ate)?",
+                    options: ["como", "comi", "comerei", "comia"],
+                    correct: 1,
+                    level: "intermediate"
+                },
+                {
+                    question: "Which sentence uses the subjunctive correctly?",
+                    options: [
+                        "Espero que você vem amanhã",
+                        "Espero que você venha amanhã",
+                        "Espero que você vir amanhã",
+                        "Espero que você vai amanhã"
+                    ],
+                    correct: 1,
+                    level: "advanced"
+                }
+            ],
+            es: [
+                {
+                    question: "What does 'Hola' mean?",
+                    options: ["Goodbye", "Hello", "Thank you", "Please"],
+                    correct: 1,
+                    level: "beginner"
+                },
+                {
+                    question: "How do you say 'please' in Spanish?",
+                    options: ["Gracias", "Adiós", "Por favor", "Perdón"],
+                    correct: 2,
+                    level: "beginner"
+                },
+                {
+                    question: "Complete: Yo ___ español.",
+                    options: ["hablo", "hablas", "habla", "hablan"],
+                    correct: 0,
+                    level: "intermediate"
+                },
+                {
+                    question: "What is the past tense of 'comer' (I ate)?",
+                    options: ["como", "comí", "comeré", "comía"],
+                    correct: 1,
+                    level: "intermediate"
+                },
+                {
+                    question: "Which uses the subjunctive correctly?",
+                    options: [
+                        "Espero que tú vienes mañana",
+                        "Espero que tú vengas mañana",
+                        "Espero que tú venir mañana",
+                        "Espero que tú vas mañana"
+                    ],
+                    correct: 1,
+                    level: "advanced"
+                }
+            ],
+            fr: [
+                {
+                    question: "What does 'Bonjour' mean?",
+                    options: ["Goodbye", "Good morning/Hello", "Thank you", "Please"],
+                    correct: 1,
+                    level: "beginner"
+                },
+                {
+                    question: "How do you say 'thank you' in French?",
+                    options: ["S'il vous plaît", "Pardon", "Merci", "Au revoir"],
+                    correct: 2,
+                    level: "beginner"
+                },
+                {
+                    question: "Complete: Je ___ français.",
+                    options: ["parle", "parles", "parlons", "parlent"],
+                    correct: 0,
+                    level: "intermediate"
+                },
+                {
+                    question: "What is the passé composé of 'aller' (I went)?",
+                    options: ["je vais", "je suis allé", "j'ai allé", "j'allais"],
+                    correct: 1,
+                    level: "intermediate"
+                },
+                {
+                    question: "Which sentence uses the subjunctive correctly?",
+                    options: [
+                        "Il faut que tu viens",
+                        "Il faut que tu viennes",
+                        "Il faut que tu venir",
+                        "Il faut que tu vas"
+                    ],
+                    correct: 1,
+                    level: "advanced"
+                }
+            ]
+        };
+
+        const lessons = {
+            beginner: [
+                {
+                    id: 1,
+                    title: "Greetings & Introductions",
+                    description: "Learn how to greet people and introduce yourself",
+                    type: "vocabulary",
+                    content: {
+                        pt: {
+                            vocab: [
+                                { word: "Olá", translation: "Hello", audio: "ola" },
+                                { word: "Bom dia", translation: "Good morning", audio: "bom-dia" },
+                                { word: "Boa tarde", translation: "Good afternoon", audio: "boa-tarde" },
+                                { word: "Boa noite", translation: "Good evening/night", audio: "boa-noite" },
+                                { word: "Tchau", translation: "Bye", audio: "tchau" },
+                                { word: "Obrigado/a", translation: "Thank you", audio: "obrigado" },
+                                { word: "Por favor", translation: "Please", audio: "por-favor" },
+                                { word: "Desculpe", translation: "Excuse me/Sorry", audio: "desculpe" }
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "How do you say 'Good morning'?",
+                                    answer: "Bom dia"
+                                },
+                                {
+                                    type: "arrange",
+                                    prompt: "Arrange these words: 'você / Como / chama / se / ?'",
+                                    words: ["Como", "se", "chama", "você", "?"],
+                                    answer: "Como se chama você?"
+                                }
+                            ]
+                        },
+                        es: {
+                            vocab: [
+                                { word: "Hola", translation: "Hello", audio: "hola" },
+                                { word: "Buenos días", translation: "Good morning", audio: "buenos-dias" },
+                                { word: "Buenas tardes", translation: "Good afternoon", audio: "buenas-tardes" },
+                                { word: "Buenas noches", translation: "Good evening/night", audio: "buenas-noches" },
+                                { word: "Adiós", translation: "Goodbye", audio: "adios" },
+                                { word: "Gracias", translation: "Thank you", audio: "gracias" },
+                                { word: "Por favor", translation: "Please", audio: "por-favor" },
+                                { word: "Perdón", translation: "Excuse me/Sorry", audio: "perdon" }
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "How do you say 'Good afternoon'?",
+                                    answer: "Buenas tardes"
+                                }
+                            ]
+                        },
+                        fr: {
+                            vocab: [
+                                { word: "Bonjour", translation: "Hello/Good morning", audio: "bonjour" },
+                                { word: "Bonsoir", translation: "Good evening", audio: "bonsoir" },
+                                { word: "Bonne nuit", translation: "Good night", audio: "bonne-nuit" },
+                                { word: "Au revoir", translation: "Goodbye", audio: "au-revoir" },
+                                { word: "Merci", translation: "Thank you", audio: "merci" },
+                                { word: "S'il vous plaît", translation: "Please", audio: "sil-vous-plait" },
+                                { word: "Pardon", translation: "Excuse me/Sorry", audio: "pardon" },
+                                { word: "Salut", translation: "Hi (informal)", audio: "salut" }
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "How do you say 'Thank you'?",
+                                    answer: "Merci"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 2,
+                    title: "Numbers 1-20",
+                    description: "Count from 1 to 20 and learn basic numbers",
+                    type: "vocabulary",
+                    content: {
+                        pt: {
+                            vocab: [
+                                { word: "um", translation: "one", audio: "um" },
+                                { word: "dois", translation: "two", audio: "dois" },
+                                { word: "três", translation: "three", audio: "tres" },
+                                { word: "quatro", translation: "four", audio: "quatro" },
+                                { word: "cinco", translation: "five", audio: "cinco" },
+                                { word: "seis", translation: "six", audio: "seis" },
+                                { word: "sete", translation: "seven", audio: "sete" },
+                                { word: "oito", translation: "eight", audio: "oito" },
+                                { word: "nove", translation: "nine", audio: "nove" },
+                                { word: "dez", translation: "ten", audio: "dez" }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 3,
+                    title: "Basic Grammar: Pronouns",
+                    description: "Learn personal pronouns and how to use them",
+                    type: "grammar",
+                    content: {
+                        pt: {
+                            explanation: "Portuguese personal pronouns: Eu (I), Tu/Você (You), Ele/Ela (He/She), Nós (We), Vocês (You all), Eles/Elas (They). Note: 'Você' is more common than 'tu' in Brazilian Portuguese.",
+                            examples: [
+                                "Eu sou estudante - I am a student",
+                                "Você fala português? - Do you speak Portuguese?",
+                                "Nós gostamos de música - We like music"
+                            ]
+                        },
+                        es: {
+                            explanation: "Spanish personal pronouns: Yo (I), Tú (You informal), Usted (You formal), Él/Ella (He/She), Nosotros/as (We), Vosotros/as (You all), Ustedes (You all formal), Ellos/Ellas (They)",
+                            examples: [
+                                "Yo soy estudiante - I am a student",
+                                "Tú hablas español? - Do you speak Spanish?",
+                                "Nosotros somos amigos - We are friends"
+                            ]
+                        },
+                        fr: {
+                            explanation: "French personal pronouns: Je (I), Tu (You informal), Vous (You formal/plural), Il/Elle (He/She), Nous (We), Ils/Elles (They)",
+                            examples: [
+                                "Je suis étudiant - I am a student",
+                                "Tu parles français? - Do you speak French?",
+                                "Nous aimons la musique - We like music"
+                            ]
+                        }
+                    }
+                }
+            ],
+            intermediate: [
+                {
+                    id: 4,
+                    title: "Past Tense Basics",
+                    description: "Learn how to talk about past events",
+                    type: "grammar",
+                    content: {
+                        pt: {
+                            explanation: "The simple past (pretérito perfeito) is used for completed actions. Regular -ar verbs: remove -ar and add -ei, -ou, -amos, -aram.",
+                            examples: [
+                                "Eu falei - I spoke",
+                                "Ela trabalhou - She worked",
+                                "Nós estudamos - We studied"
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 5,
+                    title: "Common Verbs in Context",
+                    description: "Practice using common verbs in sentences",
+                    type: "vocabulary",
+                    content: {
+                        pt: {
+                            vocab: [
+                                { word: "fazer", translation: "to do/make", audio: "fazer" },
+                                { word: "ter", translation: "to have", audio: "ter" },
+                                { word: "ir", translation: "to go", audio: "ir" },
+                                { word: "vir", translation: "to come", audio: "vir" },
+                                { word: "poder", translation: "to be able to/can", audio: "poder" },
+                                { word: "querer", translation: "to want", audio: "querer" }
+                            ]
+                        }
+                    }
+                }
+            ],
+            advanced: [
+                {
+                    id: 6,
+                    title: "Subjunctive Mood",
+                    description: "Master the subjunctive for wishes and doubts",
+                    type: "grammar",
+                    content: {
+                        pt: {
+                            explanation: "The subjunctive expresses wishes, doubts, or hypothetical situations. Common triggers: esperar que, duvidar que, talvez.",
+                            examples: [
+                                "Espero que você venha - I hope you come",
+                                "Duvido que ele saiba - I doubt he knows",
+                                "Talvez chova amanhã - Maybe it will rain tomorrow"
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "Translate: I hope you understand",
+                                    answer: "Espero que você entenda"
+                                }
+                            ]
+                        },
+                        es: {
+                            explanation: "The subjunctive in Spanish expresses doubt, emotion, wishes, or uncertainty.",
+                            examples: [
+                                "Espero que tengas un buen día - I hope you have a good day",
+                                "Dudo que él venga - I doubt he'll come"
+                            ]
+                        },
+                        fr: {
+                            explanation: "The French subjunctive is used after certain expressions of doubt, emotion, or necessity.",
+                            examples: [
+                                "Il faut que tu viennes - You must come",
+                                "Je doute qu'il soit là - I doubt he's there"
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 7,
+                    title: "Future & Conditional Tenses",
+                    description: "Express future plans and hypothetical situations",
+                    type: "grammar",
+                    content: {
+                        pt: {
+                            explanation: "Future tense: add -ei, -á, -emos, -ão to infinitive. Conditional: add -ia, -ia, -íamos, -iam.",
+                            examples: [
+                                "Eu falarei - I will speak",
+                                "Ele comeria - He would eat",
+                                "Nós viajaremos - We will travel"
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "Translate: I would go if I could",
+                                    answer: "Eu iria se pudesse"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 8,
+                    title: "Idiomatic Expressions",
+                    description: "Learn common idioms and colloquialisms",
+                    type: "vocabulary",
+                    content: {
+                        pt: {
+                            vocab: [
+                                { word: "Matar a pau", translation: "To work very hard", audio: "matar-pau" },
+                                { word: "Dar um jeitinho", translation: "To find a creative solution", audio: "dar-jeitinho" },
+                                { word: "Custar os olhos da cara", translation: "To cost an arm and a leg", audio: "custar-olhos" },
+                                { word: "Ficar de queixo caído", translation: "To be shocked/amazed", audio: "queixo-caido" },
+                                { word: "Pagar o pato", translation: "To take the blame", audio: "pagar-pato" },
+                                { word: "Estar com a pulga atrás da orelha", translation: "To be suspicious", audio: "pulga-orelha" }
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "What does 'Ficar de queixo caído' mean?",
+                                    answer: "To be shocked"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 9,
+                    title: "Advanced Vocabulary: Business",
+                    description: "Professional and business Portuguese",
+                    type: "vocabulary",
+                    content: {
+                        pt: {
+                            vocab: [
+                                { word: "Reunião", translation: "Meeting", audio: "reuniao" },
+                                { word: "Proposta", translation: "Proposal", audio: "proposta" },
+                                { word: "Lucro", translation: "Profit", audio: "lucro" },
+                                { word: "Investimento", translation: "Investment", audio: "investimento" },
+                                { word: "Contrato", translation: "Contract", audio: "contrato" },
+                                { word: "Prazo", translation: "Deadline", audio: "prazo" },
+                                { word: "Orçamento", translation: "Budget", audio: "orcamento" }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: 10,
+                    title: "Passive Voice",
+                    description: "Using the passive voice in Portuguese",
+                    type: "grammar",
+                    content: {
+                        pt: {
+                            explanation: "Passive voice uses 'ser' + past participle. Often 'se' is used for passive meaning in Portuguese.",
+                            examples: [
+                                "O livro foi escrito por ele - The book was written by him",
+                                "Vendem-se casas - Houses for sale (lit: Houses are sold)",
+                                "A porta foi fechada - The door was closed"
+                            ],
+                            exercises: [
+                                {
+                                    type: "translate",
+                                    prompt: "Translate to passive: They built the house",
+                                    answer: "A casa foi construída"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        };
+
+        const mediaRecommendations = {
+            beginner: {
+                pt: [
+                    { title: "Peppa Pig (Portuguese dub)", type: "TV Show", description: "Simple language and clear pronunciation, perfect for beginners" },
+                    { title: "Turma da Mônica", type: "Comics", description: "Brazilian comic series with everyday vocabulary" },
+                    { title: "3%", type: "Netflix Series", description: "Brazilian dystopian thriller (use subtitles)" }
+                ],
+                es: {
+                    title: "Destinos", type: "TV Series", description: "Telenovela designed for Spanish learners"
+                },
+                fr: [
+                    { title: "Extra French", type: "TV Series", description: "Sitcom designed for French learners" }
+                ]
+            },
+            intermediate: {
+                pt: [
+                    { title: "Cidade de Deus", type: "Film", description: "Classic Brazilian film (City of God)" },
+                    { title: "O Auto da Compadecida", type: "Film", description: "Brazilian comedy classic" },
+                    { title: "Podcast: Mamilos", type: "Podcast", description: "Brazilian current events podcast" }
+                ]
+            },
+            advanced: {
+                pt: [
+                    { title: "Dom Casmurro", type: "Book", description: "Classic Brazilian literature by Machado de Assis" },
+                    { title: "Bacurau", type: "Film", description: "Award-winning Brazilian thriller" },
+                    { title: "Podcast: AntiCast", type: "Podcast", description: "Deep discussions on politics and culture" }
+                ]
+            }
+        };
+
+        // ===============================================
+        // STATE MANAGEMENT
+        // ===============================================
+        
+        let userData = {
+            selectedLanguage: null,
+            level: 'beginner',
+            completedLessons: [],
+            vocabularyLearned: [],
+            currentLesson: null,
+            streak: 0,
+            lastStudyDate: null,
+            accuracy: 100,
+            totalQuestions: 0,
+            correctAnswers: 0,
+            // Adaptive learning data
+            mistakePatterns: {}, // tracks which topics/words user struggles with
+            learningSpeed: 1.0,  // multiplier for pacing (1.0 = normal)
+            recentPerformance: [], // last 10 exercises performance
+            weakAreas: []  // topics that need review
+        };
+
+        let placementAnswers = [];
+        let currentQuestionIndex = 0;
+        let currentExerciseIndex = 0;
+        let selectedWords = [];
+
+        // ===============================================
+        // INITIALIZATION
+        // ===============================================
+
+        function init() {
+            loadUserData();
+            renderLanguageSelection();
+            updateStreak();
+        }
+
+        function loadUserData() {
+            const saved = localStorage.getItem('languageLearningData');
+            if (saved) {
+                userData = { ...userData, ...JSON.parse(saved) };
+                if (userData.selectedLanguage) {
+                    showDashboard();
+                }
+            }
+        }
+
+        function saveUserData() {
+            localStorage.setItem('languageLearningData', JSON.stringify(userData));
+        }
+
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastDate = userData.lastStudyDate;
+            
+            if (lastDate !== today) {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                
+                if (lastDate === yesterday.toDateString()) {
+                    userData.streak += 1;
+                } else if (lastDate !== today) {
+                    userData.streak = 1;
+                }
+                
+                userData.lastStudyDate = today;
+                saveUserData();
+            }
+            
+            if (document.getElementById('streakBadge')) {
+                document.getElementById('streakBadge').textContent = `🔥 ${userData.streak} day streak`;
+            }
+            if (document.getElementById('streakDays')) {
+                document.getElementById('streakDays').textContent = userData.streak;
+            }
+        }
+
+        // ===============================================
+        // LANGUAGE SELECTION
+        // ===============================================
+
+        function renderLanguageSelection() {
+            const grid = document.getElementById('languageGrid');
+            grid.innerHTML = languages.map(lang => `
+                <div class="language-option" onclick="selectLanguage('${lang.code}')">
+                    <div class="flag">${lang.flag}</div>
+                    <div style="font-weight: 600; color: #495057;">${lang.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectLanguage(code) {
+            userData.selectedLanguage = code;
+            document.querySelectorAll('.language-option').forEach(el => el.classList.remove('selected'));
+            event.target.closest('.language-option').classList.add('selected');
+            document.getElementById('startBtn').disabled = false;
+        }
+
+        // ===============================================
+        // PLACEMENT TEST
+        // ===============================================
+
+        function startPlacementTest() {
+            document.getElementById('languageSelection').classList.add('hidden');
+            document.getElementById('placementTest').classList.remove('hidden');
+            renderPlacementQuestion();
+        }
+
+        function renderPlacementQuestion() {
+            const questions = placementQuestions[userData.selectedLanguage] || placementQuestions.pt;
+            const question = questions[currentQuestionIndex];
+            
+            document.getElementById('placementQuestions').innerHTML = `
+                <div class="quiz-question">
+                    <h3>Question ${currentQuestionIndex + 1} of ${questions.length}</h3>
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">${question.question}</p>
+                    ${question.options.map((opt, i) => `
+                        <div class="answer-option" onclick="selectAnswer(${i})">
+                            ${opt}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('prevBtn').style.display = currentQuestionIndex === 0 ? 'none' : 'block';
+            document.getElementById('nextBtn').textContent = 
+                currentQuestionIndex === questions.length - 1 ? 'See Results' : 'Next';
+        }
+
+        function selectAnswer(index) {
+            placementAnswers[currentQuestionIndex] = index;
+            document.querySelectorAll('.answer-option').forEach(el => el.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderPlacementQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const questions = placementQuestions[userData.selectedLanguage] || placementQuestions.pt;
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderPlacementQuestion();
+            } else {
+                calculateLevel();
+                showDashboard();
+            }
+        }
+
+        function calculateLevel() {
+            const questions = placementQuestions[userData.selectedLanguage] || placementQuestions.pt;
+            let score = 0;
+            
+            questions.forEach((q, i) => {
+                if (placementAnswers[i] === q.correct) score++;
+            });
+
+            const percentage = (score / questions.length) * 100;
+            
+            if (percentage >= 80) userData.level = 'advanced';
+            else if (percentage >= 50) userData.level = 'intermediate';
+            else userData.level = 'beginner';
+
+            saveUserData();
+        }
+
+        // ===============================================
+        // DASHBOARD
+        // ===============================================
+
+        function showDashboard() {
+            document.getElementById('languageSelection').classList.add('hidden');
+            document.getElementById('placementTest').classList.add('hidden');
+            document.getElementById('lessonScreen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('headerStats').classList.remove('hidden');
+            document.getElementById('headerProgress').classList.remove('hidden');
+            
+            const lang = languages.find(l => l.code === userData.selectedLanguage);
+            document.getElementById('headerTitle').textContent = `Learning ${lang.name}`;
+            document.getElementById('userLevel').textContent = `Level: ${userData.level.charAt(0).toUpperCase() + userData.level.slice(1)}`;
+            
+            updateDashboardStats();
+            updateAdaptiveLearningDisplay();
+            renderLessons();
+            renderVocabulary();
+            renderGrammar();
+            renderRecommendations();
+        }
+
+        function updateAdaptiveLearningDisplay() {
+            // Update weak areas display
+            if (userData.weakAreas && userData.weakAreas.length > 0) {
+                document.getElementById('weakAreasAlert').style.display = 'block';
+                document.getElementById('weakAreasList').innerHTML = userData.weakAreas.map(area => 
+                    `<div style="background: #fefdfb; padding: 8px 12px; border-radius: 8px; margin: 5px 0; color: #7a4a4a;">
+                        • ${area} (${userData.mistakePatterns[area]} mistakes)
+                    </div>`
+                ).join('');
+            } else {
+                document.getElementById('weakAreasAlert').style.display = 'none';
+            }
+            
+            // Update learning speed indicator
+            let speedText = '';
+            let speedColor = '';
+            
+            if (userData.learningSpeed >= 1.3) {
+                speedText = '🚀 Rapid! You\'re mastering content quickly. We\'ll keep challenging you.';
+                speedColor = '#7d8f6b';
+            } else if (userData.learningSpeed >= 1.0) {
+                speedText = '✨ Steady! You\'re making great progress at a comfortable pace.';
+                speedColor = '#d4a574';
+            } else {
+                speedText = '🌱 Taking it slow. We\'re focusing on building a strong foundation.';
+                speedColor = '#8b4545';
+            }
+            
+            const speedIndicator = document.getElementById('learningSpeedIndicator');
+            speedIndicator.style.borderColor = speedColor;
+            document.getElementById('learningSpeedText').textContent = speedText;
+        }
+
+        function updateDashboardStats() {
+            document.getElementById('lessonsCompleted').textContent = userData.completedLessons.length;
+            document.getElementById('wordsLearned').textContent = userData.vocabularyLearned.length;
+            document.getElementById('accuracyRate').textContent = 
+                userData.totalQuestions > 0 
+                    ? Math.round((userData.correctAnswers / userData.totalQuestions) * 100) + '%'
+                    : '0%';
+            
+            const totalLessons = lessons.beginner.length + lessons.intermediate.length + lessons.advanced.length;
+            const progress = (userData.completedLessons.length / totalLessons) * 100;
+            document.getElementById('overallProgress').style.width = progress + '%';
+            document.getElementById('overallProgress').textContent = Math.round(progress) + '% Complete';
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('lessonsTab').classList.add('hidden');
+            document.getElementById('vocabularyTab').classList.add('hidden');
+            document.getElementById('grammarTab').classList.add('hidden');
+            document.getElementById('recommendationsTab').classList.add('hidden');
+            
+            document.getElementById(tab + 'Tab').classList.remove('hidden');
+        }
+
+        // ===============================================
+        // LESSONS
+        // ===============================================
+
+        function renderLessons() {
+            // Determine which lessons to show based on level
+            let availableLessons = [];
+            
+            if (userData.level === 'beginner') {
+                availableLessons = [...lessons.beginner];
+            } else if (userData.level === 'intermediate') {
+                availableLessons = [...lessons.beginner, ...lessons.intermediate];
+            } else if (userData.level === 'advanced') {
+                availableLessons = [...lessons.beginner, ...lessons.intermediate, ...lessons.advanced];
+            }
+            
+            const html = availableLessons.map((lesson, index) => {
+                const completed = userData.completedLessons.includes(lesson.id);
+                
+                // For advanced users, unlock all lessons they haven't completed
+                // For others, only unlock if previous lesson is complete or it's the first
+                const locked = userData.level !== 'advanced' && 
+                               index > 0 && 
+                               !userData.completedLessons.includes(availableLessons[index - 1].id);
+                
+                // Show difficulty indicator
+                let difficulty = '';
+                if (lessons.beginner.includes(lesson)) difficulty = 'Beginner';
+                else if (lessons.intermediate.includes(lesson)) difficulty = 'Intermediate';
+                else if (lessons.advanced.includes(lesson)) difficulty = 'Advanced';
+                
+                return `
+                    <div class="lesson-card ${completed ? 'completed' : ''} ${locked ? 'locked' : ''}" 
+                         onclick="${locked ? '' : `startLesson(${lesson.id})`}">
+                        <div class="lesson-title">
+                            ${completed ? '✓ ' : locked ? '🔒 ' : ''}${lesson.title}
+                        </div>
+                        <div class="lesson-description">${lesson.description}</div>
+                        <div style="margin-top: 10px;">
+                            <span class="badge">${lesson.type}</span>
+                            <span class="badge" style="background: ${
+                                difficulty === 'Beginner' ? '#7d8f6b' : 
+                                difficulty === 'Intermediate' ? '#d4a574' : '#8b4545'
+                            };">${difficulty}</span>
+                            ${completed ? '<span class="badge" style="background: #7d8f6b;">Completed</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('lessonsList').innerHTML = html;
+        }
+
+        function renderVocabulary() {
+            if (userData.vocabularyLearned.length === 0) {
+                document.getElementById('vocabularyList').innerHTML = 
+                    '<p style="color: #6c757d;">Complete lessons to build your vocabulary!</p>';
+                return;
+            }
+            
+            const html = userData.vocabularyLearned.map(word => `
+                <div class="lesson-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div class="lesson-title">${word.word}</div>
+                            <div class="lesson-description">${word.translation}</div>
+                        </div>
+                        <button class="btn" style="padding: 10px 20px;" onclick="speakWord('${word.audio}')">🔊</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('vocabularyList').innerHTML = html;
+        }
+
+        function renderGrammar() {
+            const grammarLessons = [...lessons.beginner, ...lessons.intermediate, ...lessons.advanced]
+                .filter(l => l.type === 'grammar');
+            
+            const html = grammarLessons.map(lesson => `
+                <div class="lesson-card" onclick="startLesson(${lesson.id})">
+                    <div class="lesson-title">${lesson.title}</div>
+                    <div class="lesson-description">${lesson.description}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('grammarList').innerHTML = html || 
+                '<p style="color: #6c757d;">Grammar topics will appear here as you progress!</p>';
+        }
+
+        function renderRecommendations() {
+            const recs = mediaRecommendations[userData.level]?.[userData.selectedLanguage] || 
+                         mediaRecommendations.beginner.pt;
+            
+            const html = recs.map(rec => `
+                <div class="recommendation-card">
+                    <h4>${rec.title}</h4>
+                    <p><strong>${rec.type}</strong> - ${rec.description}</p>
+                </div>
+            `).join('');
+            
+            document.getElementById('mediaRecommendations').innerHTML = html;
+        }
+
+        // ===============================================
+        // LESSON SCREEN
+        // ===============================================
+
+        function startLesson(lessonId) {
+            const allLessons = [...lessons.beginner, ...lessons.intermediate, ...lessons.advanced];
+            const lesson = allLessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+            
+            userData.currentLesson = lessonId;
+            currentExerciseIndex = 0;
+            
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('lessonScreen').classList.remove('hidden');
+            
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonDescription').textContent = lesson.description;
+            
+            renderLessonContent(lesson);
+        }
+
+        function renderLessonContent(lesson) {
+            const langContent = lesson.content[userData.selectedLanguage] || lesson.content.pt;
+            let html = '';
+            
+            if (lesson.type === 'vocabulary' && langContent.vocab) {
+                html += '<h3 style="margin-bottom: 20px; color: #495057;">New Vocabulary</h3>';
+                html += '<div class="exercise-area">';
+                langContent.vocab.forEach(item => {
+                    html += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; 
+                                    padding: 15px; background: white; border-radius: 10px; margin-bottom: 10px;">
+                            <div>
+                                <div style="font-size: 1.3em; font-weight: 600; color: #495057;">${item.word}</div>
+                                <div style="color: #6c757d;">${item.translation}</div>
+                            </div>
+                            <button class="btn" style="padding: 10px 20px;" onclick="speakWord('${item.audio}')">🔊 Listen</button>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                // Add vocabulary to user's learned list
+                langContent.vocab.forEach(item => {
+                    if (!userData.vocabularyLearned.find(v => v.word === item.word)) {
+                        userData.vocabularyLearned.push(item);
+                    }
+                });
+            }
+            
+            if (lesson.type === 'grammar' && langContent.explanation) {
+                html += '<div class="grammar-box">';
+                html += `<h4>Grammar Rule</h4>`;
+                html += `<p>${langContent.explanation}</p>`;
+                html += '</div>';
+                
+                if (langContent.examples) {
+                    html += '<h4 style="margin-top: 20px; margin-bottom: 15px; color: #495057;">Examples:</h4>';
+                    html += '<div class="exercise-area">';
+                    langContent.examples.forEach(ex => {
+                        html += `<p style="padding: 10px; background: white; border-radius: 8px; margin-bottom: 8px;">${ex}</p>`;
+                    });
+                    html += '</div>';
+                }
+            }
+            
+            if (langContent.exercises && langContent.exercises.length > 0) {
+                html += '<h3 style="margin-top: 30px; margin-bottom: 20px; color: #495057;">Practice Exercise</h3>';
+                html += renderExercise(langContent.exercises[currentExerciseIndex]);
+            }
+            
+            document.getElementById('lessonContent').innerHTML = html;
+        }
+
+        function renderExercise(exercise) {
+            if (exercise.type === 'translate') {
+                return `
+                    <div class="exercise-area">
+                        <p style="font-size: 1.1em; margin-bottom: 15px;">${exercise.prompt}</p>
+                        <input type="text" class="input-answer" id="exerciseAnswer" placeholder="Type your answer...">
+                        <button class="btn" onclick="checkAnswer('${exercise.answer}')" style="margin-top: 15px;">Check Answer</button>
+                        <div id="feedback"></div>
+                    </div>
+                `;
+            }
+            
+            if (exercise.type === 'arrange') {
+                selectedWords = [];
+                return `
+                    <div class="exercise-area">
+                        <p style="font-size: 1.1em; margin-bottom: 15px;">${exercise.prompt}</p>
+                        <div class="word-bank" id="wordBank">
+                            ${exercise.words.map((word, i) => 
+                                `<div class="word-tile" onclick="selectWordTile(${i}, '${word}')">${word}</div>`
+                            ).join('')}
+                        </div>
+                        <p style="margin: 15px 0; font-weight: 600;">Your answer:</p>
+                        <div class="answer-space" id="answerSpace"></div>
+                        <button class="btn" onclick="checkArrangeAnswer('${exercise.answer}')" style="margin-top: 15px;">Check Answer</button>
+                        <div id="feedback"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function checkAnswer(correctAnswer) {
+            const userAnswer = document.getElementById('exerciseAnswer').value.trim();
+            const feedback = document.getElementById('feedback');
+            
+            userData.totalQuestions++;
+            const isCorrect = userAnswer.toLowerCase() === correctAnswer.toLowerCase();
+            
+            // Track performance for adaptive learning
+            userData.recentPerformance.push(isCorrect ? 1 : 0);
+            if (userData.recentPerformance.length > 10) {
+                userData.recentPerformance.shift(); // Keep only last 10
+            }
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct! Well done!';
+                userData.correctAnswers++;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `✗ Not quite. The correct answer is: ${correctAnswer}`;
+                
+                // Track mistake for this specific content
+                const currentLessonObj = [...lessons.beginner, ...lessons.intermediate, ...lessons.advanced]
+                    .find(l => l.id === userData.currentLesson);
+                if (currentLessonObj) {
+                    const lessonTitle = currentLessonObj.title;
+                    if (!userData.mistakePatterns[lessonTitle]) {
+                        userData.mistakePatterns[lessonTitle] = 0;
+                    }
+                    userData.mistakePatterns[lessonTitle]++;
+                    
+                    // Mark as weak area if mistakes exceed threshold
+                    if (userData.mistakePatterns[lessonTitle] >= 2 && 
+                        !userData.weakAreas.includes(lessonTitle)) {
+                        userData.weakAreas.push(lessonTitle);
+                    }
+                }
+            }
+            
+            // Calculate learning speed based on recent performance
+            const recentAccuracy = userData.recentPerformance.length > 0 
+                ? userData.recentPerformance.reduce((a, b) => a + b, 0) / userData.recentPerformance.length 
+                : 1.0;
+            
+            // Adjust learning speed: if accuracy is high, speed up; if low, slow down
+            if (recentAccuracy >= 0.8) {
+                userData.learningSpeed = Math.min(1.5, userData.learningSpeed + 0.1);
+            } else if (recentAccuracy < 0.5) {
+                userData.learningSpeed = Math.max(0.5, userData.learningSpeed - 0.1);
+            }
+            
+            // Show adaptive feedback
+            if (userData.learningSpeed > 1.2) {
+                feedback.innerHTML += '<br><br>🚀 You\'re doing great! We\'ll introduce more challenging content.';
+            } else if (userData.learningSpeed < 0.8) {
+                feedback.innerHTML += '<br><br>📚 Let\'s take it slow. We\'ll review fundamentals.';
+            }
+            
+            saveUserData();
+            updateDashboardStats();
+            checkForLevelUp();
+        }
+
+        function selectWordTile(index, word) {
+            const tiles = document.querySelectorAll('.word-tile');
+            const tile = tiles[index];
+            
+            if (tile.classList.contains('selected')) {
+                tile.classList.remove('selected');
+                selectedWords = selectedWords.filter(w => w !== word);
+            } else {
+                tile.classList.add('selected');
+                selectedWords.push(word);
+            }
+            
+            document.getElementById('answerSpace').innerHTML = 
+                selectedWords.map(w => `<span class="word-tile selected">${w}</span>`).join('');
+        }
+
+        function checkArrangeAnswer(correctAnswer) {
+            const userAnswer = selectedWords.join(' ');
+            const feedback = document.getElementById('feedback');
+            
+            userData.totalQuestions++;
+            const isCorrect = userAnswer === correctAnswer;
+            
+            // Track performance for adaptive learning
+            userData.recentPerformance.push(isCorrect ? 1 : 0);
+            if (userData.recentPerformance.length > 10) {
+                userData.recentPerformance.shift();
+            }
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Perfect! You arranged it correctly!';
+                userData.correctAnswers++;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `✗ Not quite. The correct order is: ${correctAnswer}`;
+                
+                // Track mistake
+                const currentLessonObj = [...lessons.beginner, ...lessons.intermediate, ...lessons.advanced]
+                    .find(l => l.id === userData.currentLesson);
+                if (currentLessonObj) {
+                    const lessonTitle = currentLessonObj.title;
+                    if (!userData.mistakePatterns[lessonTitle]) {
+                        userData.mistakePatterns[lessonTitle] = 0;
+                    }
+                    userData.mistakePatterns[lessonTitle]++;
+                    
+                    if (userData.mistakePatterns[lessonTitle] >= 2 && 
+                        !userData.weakAreas.includes(lessonTitle)) {
+                        userData.weakAreas.push(lessonTitle);
+                    }
+                }
+            }
+            
+            // Update learning speed
+            const recentAccuracy = userData.recentPerformance.length > 0 
+                ? userData.recentPerformance.reduce((a, b) => a + b, 0) / userData.recentPerformance.length 
+                : 1.0;
+            
+            if (recentAccuracy >= 0.8) {
+                userData.learningSpeed = Math.min(1.5, userData.learningSpeed + 0.1);
+            } else if (recentAccuracy < 0.5) {
+                userData.learningSpeed = Math.max(0.5, userData.learningSpeed - 0.1);
+            }
+            
+            saveUserData();
+            updateDashboardStats();
+            checkForLevelUp();
+        }
+
+        function speakWord(audio) {
+            alert('Audio playback would play the pronunciation of: ' + audio);
+            // In a real implementation, this would play actual audio files
+        }
+
+        function checkForLevelUp() {
+            // Auto-level up based on performance
+            const overallAccuracy = userData.totalQuestions > 0 
+                ? (userData.correctAnswers / userData.totalQuestions) * 100 
+                : 0;
+            
+            const completedCount = userData.completedLessons.length;
+            
+            // Beginner → Intermediate
+            if (userData.level === 'beginner' && 
+                completedCount >= 3 && 
+                overallAccuracy >= 75 && 
+                userData.learningSpeed >= 1.2) {
+                userData.level = 'intermediate';
+                showLevelUpNotification('Intermediate');
+            }
+            // Intermediate → Advanced
+            else if (userData.level === 'intermediate' && 
+                     completedCount >= 8 && 
+                     overallAccuracy >= 80 && 
+                     userData.learningSpeed >= 1.3) {
+                userData.level = 'advanced';
+                showLevelUpNotification('Advanced');
+            }
+            
+            saveUserData();
+        }
+
+        function showLevelUpNotification(newLevel) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #a0616a, #8b4545);
+                color: #fefdfb;
+                padding: 40px 60px;
+                border-radius: 20px;
+                box-shadow: 0 10px 40px rgba(139, 69, 69, 0.5);
+                z-index: 10000;
+                text-align: center;
+                font-size: 1.5em;
+                font-weight: bold;
+                animation: fadeInScale 0.5s ease;
+            `;
+            notification.innerHTML = `
+                🎉<br><br>
+                Congratulations!<br>
+                You've leveled up to<br>
+                <span style="font-size: 1.3em;">${newLevel}</span>!
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                    showDashboard(); // Refresh to show new content
+                }, 500);
+            }, 3000);
+        }
+
+        function completeLesson() {
+            if (!userData.completedLessons.includes(userData.currentLesson)) {
+                userData.completedLessons.push(userData.currentLesson);
+                saveUserData();
+            }
+            
+            exitLesson();
+        }
+
+        function exitLesson() {
+            userData.currentLesson = null;
+            showDashboard();
+        }
+
+        // ===============================================
+        // INITIALIZE
+        // ===============================================
+
+        init();
+    </script>
+</body>
+</html>
